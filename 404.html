@@ -4,17 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nireo</title>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="/fonts/GeistMonoVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/topo.js" defer></script>
 </head>
 <body>
+<div class="page">
+<header class="top">
 <nav>
-<a href="/">home</a> |
-<a href="/projects">projects</a> |
+<a href="/">home</a>
+<a href="/projects">projects</a>
 <a href="https://github.com/nireo">github</a>
 </nav>
+<canvas class="topo" data-seed="404" aria-hidden="true"></canvas>
+</header>
 <main>
 <h2>404 not found</h2>
 <p>The page you&#39;re trying to access doesn&#39;t exist. <a href="/">Back home</a>.</p>
 </main>
+</div>
 </body>
 </html>
