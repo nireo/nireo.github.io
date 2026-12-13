@@ -1,343 +1,248 @@
-/* Mono: one monospace face at one size and weight, ink and one grey, set from the
-   top-left corner. The contour map under the nav is drawn by topo.js. */
-
-/* Every page preloads this file, so it is usually ready before the first paint.
-   "fallback" waits up to 100ms for it rather than flashing another font first, which
-   made the text jump when going from page to page. */
 @font-face {
-  font-family: "Geist Mono";
-  src: url("fonts/GeistMonoVariable.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("fonts/inter.woff2") format("woff2");
   font-weight: 100 900;
-  font-display: fallback;
+  font-display: swap;
 }
 
 :root {
   color-scheme: light dark;
-  --bg: #fff;
-  --ink: #141414;
-  --grey: #6b6b6b;
-  --code: #f3f3f1;
-  --rule: #bcbcbc;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111;
-    --ink: #e6e6e6;
-    --grey: #929292;
-    --code: #1c1c1c;
-    --rule: #4b4b4b;
-  }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+  --bg: light-dark(#f8f8f7, #151515);
+  --ink: light-dark(#202020, #e8e8e8);
+  --accent: light-dark(#444, #bbb);
+  --body: color-mix(in srgb, var(--ink) 90%, var(--bg));
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--bg));
+  --code: color-mix(in srgb, var(--ink) 6%, var(--bg));
+  --rule: color-mix(in srgb, var(--ink) 20%, var(--bg));
+  --mono: Menlo, ui-monospace, monospace;
+  --heading-size: 0.9375rem;
 }
 
 body {
   margin: 0;
+  padding: clamp(1.25rem, 6vw, 4rem);
   background: var(--bg);
-  color: var(--ink);
-  font: 14px/1.7 "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--body);
+  font: 0.875rem/1.65 "Inter", system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 
-/* An 80-column text measure, like a terminal. */
 .page {
-  max-width: calc(80ch + 6rem);
-  padding: 3.2rem 3rem 6rem;
+  max-width: 41rem;
 }
 
 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
+  color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
+a:hover {
+  color: var(--ink);
+}
+
 :focus-visible {
-  outline: 1px solid var(--ink);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-h1,
-h2,
-h3 {
-  font: inherit;
+h1, h2, h3 {
   margin: 0;
+  color: var(--ink);
+  font: 400 var(--heading-size)/1.35 var(--mono);
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
 }
 
-h2 {
-  color: var(--grey);
-  margin: 0 0 0.75em;
+main h1 {
+  font-size: calc(var(--heading-size) * 1.32);
+  margin-bottom: 0.4em;
 }
 
-/* Headings are a label followed by a hairline that runs to the right edge. */
-h2,
-.projects-page h3,
-.post h3 {
-  display: flex;
-  align-items: center;
-  gap: 1.5ch;
+h2, h3 {
+  margin: 2rem 0 0.75rem;
 }
 
-h2::after,
-.projects-page h3::after,
-.post h3::after {
-  content: "";
-  flex: 1 0 2ch;
-  border-top: 1px solid var(--rule);
+h2::before, h3::before {
+  content: "# ";
+  color: var(--accent);
 }
 
 p {
   margin: 0 0 1em;
 }
 
-section {
-  margin-top: 3.4em;
+/* Navigation and index */
+nav, .section-head, .posts a {
+  display: flex;
+  align-items: baseline;
 }
-
-img {
-  height: auto;
-  max-width: 100%;
-}
-
-/* Header: the links, then the contour map.
-
-   The .mark and canvas.helix rules are for the dithered helix in helix.js, which is not
-   on the pages at the moment. To put it back, add this as the first line of each
-   <header class="top">:
-     <a class="mark" href="/" aria-label="nireo, home"><canvas class="helix" aria-hidden="true"></canvas></a>
-   and load the script after the stylesheet, with the same path prefix as style.css:
-     <script src="helix.js" defer></script> */
 
 .top {
-  margin-bottom: 3em;
+  margin-bottom: 1rem;
 }
 
-.mark {
-  display: block;
-  width: fit-content;
-  margin-bottom: 1.2em;
-}
-
-.mark:hover {
-  text-decoration: none;
-}
-
-canvas.helix {
-  display: block;
-  width: 232px;
-  aspect-ratio: 3.6;
-  color: var(--ink);
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-canvas.topo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 5;
-  margin-top: 1.6em;
-  color: var(--ink);
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+nav, time, .more, .projects a {
+  font: 0.8125rem/1.6 var(--mono);
 }
 
 nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1em;
+  gap: 1.25rem;
 }
 
-nav a {
-  color: var(--grey);
+nav a, time, .more, li::marker {
+  color: var(--muted);
 }
 
-nav a[aria-current],
-nav a:hover {
+nav a[aria-current] {
   color: var(--ink);
 }
 
-/* Lists on the home and projects pages */
+.top a, .list a, .more {
+  text-decoration: none;
+}
+
+.top a:hover, .projects a:hover, .more:hover, .posts a:hover span {
+  text-decoration: underline;
+}
+
+section {
+  margin-top: 2rem;
+  scroll-margin-top: 2rem;
+}
+
+.section-head {
+  justify-content: space-between;
+}
+
+section h2 {
+  margin: 0;
+}
 
 .list {
   list-style: none;
-  margin: 0;
+  margin: 0.65rem 0 0;
   padding: 0;
 }
 
-.list li {
-  margin: 0 0 0.5em;
+.posts a, .projects li {
+  padding-block: 0.14rem;
 }
 
-.posts li {
-  display: grid;
-  grid-template-columns: 12ch minmax(0, 1fr);
-  column-gap: 1ch;
+.posts a {
+  gap: 1.5rem;
+  color: var(--ink);
 }
 
-.posts time,
-.projects span {
-  color: var(--grey);
+time, .more {
+  white-space: nowrap;
+}
+
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.posts time {
+  min-width: 10ch;
 }
 
 .projects li {
   display: grid;
-  grid-template-columns: 10ch minmax(0, 1fr);
-  column-gap: 1ch;
+  grid-template-columns: 5rem 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+  text-wrap: pretty;
 }
 
-.more {
-  margin-top: 1em;
+.projects a {
+  width: fit-content;
 }
 
-.more a {
-  color: var(--grey);
+.interests, .post ul, .post ol {
+  margin: 0.875rem 0 1rem;
+  padding-left: 1.25rem;
 }
 
-.more a:hover {
-  color: var(--ink);
+.interests li, .post li {
+  padding-left: 0.25rem;
+  margin-bottom: 0.4rem;
 }
 
-/* Projects page: long descriptions read in ink */
-
-.projects-page h3 {
-  color: var(--grey);
-  margin: 2.6em 0 0.75em;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
+/* Project directory and articles */
 .projects-page .projects li {
-  margin-bottom: 1em;
+  margin-bottom: 0.75rem;
 }
 
-.projects-page .projects span {
-  color: var(--ink);
+.projects-page .projects {
+  margin-bottom: 2rem;
 }
 
-/* Posts */
-
-.post .title {
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 1.3em;
-  line-height: 1.4;
-  margin: 0 0 0.2em;
+.post {
+  overflow-wrap: anywhere;
 }
 
 .post .date {
-  color: var(--grey);
-  margin: 0 0 2.2em;
-}
-
-.post h3 {
-  color: var(--ink);
-  margin: 2.2em 0 0.6em;
-}
-
-.post ul,
-.post ol {
-  margin: 0 0 1em;
-  padding: 0;
-}
-
-.post ul {
-  list-style: none;
-}
-
-.post ol {
-  padding-left: 3ch;
-}
-
-.post ul li {
-  padding-left: 2ch;
-  text-indent: -2ch;
-  margin: 0 0 0.2em;
-}
-
-.post ul li::before {
-  content: "\2013";
-  display: inline-block;
-  width: 2ch;
-  text-indent: 0;
-  color: var(--grey);
-}
-
-.post a {
-  text-decoration: underline;
-  text-decoration-color: var(--grey);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.post a:hover {
-  text-decoration-color: var(--ink);
+  margin-bottom: 1.75rem;
 }
 
 blockquote {
-  margin: 1.4em 0;
-  padding-left: calc(2ch - 1px);
-  border-left: 1px solid var(--grey);
+  margin: 1.5em 0;
+  padding-left: 1.25em;
+  border-left: 2px solid var(--rule);
 }
 
-blockquote p:last-child {
-  margin-bottom: 0;
+code, pre {
+  font: 0.875rem/1.65 var(--mono);
+  letter-spacing: normal;
 }
 
-/* Code: a tinted panel so it stands apart from the mono prose. Lines wrap instead
-   of clipping, and the panel hangs into the margin so the code lines up with the text. */
-
-code {
-  font: inherit;
+:not(pre) > code, pre {
+  background: var(--code);
+  border-radius: 0.25rem;
 }
 
 :not(pre) > code {
-  background: var(--code);
-  padding: 0.05em 0.3em;
+  padding: 0.1em 0.3em;
 }
 
 pre {
-  margin: 1.4em -1.2em 1.6em;
-  padding: 0.95em 1.2em;
-  background: var(--code);
+  margin: 1.5em 0;
+  padding: 1em;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.6;
 }
 
-/* Narrow screens */
-
-@media (max-width: 40rem) {
-  .page {
-    padding: 1.5rem 1.25rem 3rem;
+@media (max-width: 36rem) {
+  .projects li, .projects span {
+    display: block;
   }
 
-  /* Taller on phones: the map is scaled to its height, so a thin strip gets crowded. */
-  canvas.topo {
-    aspect-ratio: 3;
-  }
-
-  pre {
-    margin-left: -1.25rem;
-    margin-right: -1.25rem;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+  .projects li {
+    margin-top: 0.65rem;
   }
 }
 
 @media (max-width: 30rem) {
-  .projects li {
-    display: block;
+  body {
+    padding: 1.25rem;
   }
 
-  .projects span {
-    display: block;
-    margin-bottom: 0.35em;
+  nav {
+    gap: 0.8rem;
+  }
+
+  .posts a {
+    gap: 0.8rem;
+    padding-block: 0.28rem;
   }
 }

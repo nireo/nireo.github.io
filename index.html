@@ -4,37 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nireo</title>
-<link rel="preload" href="fonts/GeistMonoVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="topo.js" defer></script>
 </head>
 <body>
 <div class="page">
 <header class="top">
-<nav>
+<nav aria-label="Main">
 <a href="/" aria-current="page">home</a>
 <a href="/projects">projects</a>
 <a href="https://github.com/nireo">github</a>
 </nav>
-<canvas class="topo" data-seed="home" aria-hidden="true"></canvas>
 </header>
 <main>
+<h1 class="visually-hidden">About me</h1>
 <p>I&#39;m a software engineer at a startup building AI agents for bidding workflows, where I work on features, optimizations, infra, and basically everything else. I have a bachelor&#39;s degree in computer science with a minor in data science.</p>
 <p>I&#39;m currently doing a master&#39;s degree in ML, focusing on HPC and computational biology. In my free time I&#39;ve been working on computational genomics libraries and faster algorithms for genomics workloads.</p>
 
-<section>
-<h2>writing</h2>
+<section id="writing">
+<h2>Writing</h2>
 <ul class="list posts">
-<li><time datetime="2026-08-17">2026-08-17</time><a href="/blog/llms_are_here_to_stay.html">LLMs are here to stay</a></li>
-<li><time datetime="2025-11-27">2025-11-27</time><a href="/blog/poor_mans_org_agenda.html">Poor man&#39;s org agenda</a></li>
-<li><time datetime="2025-09-05">2025-09-05</time><a href="/blog/going_down_to_34.html">Going down to 34 keys</a></li>
-<li><time datetime="2025-09-01">2025-09-01</time><a href="/blog/stop_consuming_ragebait.html">Stop consuming ragebait</a></li>
-<li><time datetime="2025-07-15">2025-07-15</time><a href="/blog/my_experience_with_36_keys.html">My experience with 36 keys</a></li>
+<li><a href="/blog/llms_are_here_to_stay.html"><time datetime="2026-08-17">2026-08-17</time><span>LLMs are here to stay</span></a></li>
+<li><a href="/blog/poor_mans_org_agenda.html"><time datetime="2025-11-27">2025-11-27</time><span>Poor man&#39;s org agenda</span></a></li>
+<li><a href="/blog/going_down_to_34.html"><time datetime="2025-09-05">2025-09-05</time><span>Going down to 34 keys</span></a></li>
+<li><a href="/blog/stop_consuming_ragebait.html"><time datetime="2025-09-01">2025-09-01</time><span>Stop consuming ragebait</span></a></li>
+<li><a href="/blog/my_experience_with_36_keys.html"><time datetime="2025-07-15">2025-07-15</time><span>My experience with 36 keys</span></a></li>
 </ul>
 </section>
 
 <section>
-<h2>projects</h2>
+<div class="section-head">
+<h2>Projects</h2>
+<a class="more" href="/projects">all projects</a>
+</div>
 <ul class="list projects">
 <li><a href="https://github.com/nireo/merkat">merkat</a><span>Fast, exact k-mer counter for DNA that stays within a memory limit, in Rust.</span></li>
 <li><a href="https://github.com/nireo/chibillm">chibillm</a><span>Zero-dependency C++ LLM inference engine with custom Metal kernels.</span></li>
@@ -43,12 +45,11 @@
 <li><a href="https://github.com/nireo/haystack">haystack</a><span>Distributed file system with a Raft-based directory cluster, in Go.</span></li>
 <li><a href="https://github.com/nireo/kukka">kukka</a><span>Fast parser combinators using static dispatch, in Rust.</span></li>
 </ul>
-<p class="more"><a href="/projects">all projects</a></p>
 </section>
 
 <section>
-<h2>interests</h2>
-<ul class="list">
+<h2>Interests</h2>
+<ul class="interests">
 <li>System architecture and distributed systems</li>
 <li>Digital freedom, privacy, peer-to-peer systems, decentralization and cryptography</li>
 <li>Computer vision, reinforcement learning, LLMs, medical and biological applications of AI</li>

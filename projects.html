@@ -3,37 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nireo</title>
-<link rel="preload" href="fonts/GeistMonoVariable.woff2" as="font" type="font/woff2" crossorigin>
+<title>Projects - nireo</title>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="topo.js" defer></script>
 </head>
 <body>
 <div class="page">
 <header class="top">
-<nav>
+<nav aria-label="Main">
 <a href="/">home</a>
 <a href="/projects" aria-current="page">projects</a>
 <a href="https://github.com/nireo">github</a>
 </nav>
-<canvas class="topo" data-seed="projects" aria-hidden="true"></canvas>
 </header>
 <main class="projects-page">
-<h2 id="projects">projects</h2>
+<h1 id="projects">Projects</h1>
 <p>Things I&#39;ve built for fun, mostly to understand how they work.</p>
-<h3 id="systems-and-ml">Systems and ML</h3>
+<h2 id="systems-and-ml">Systems and ML</h2>
 <ul class="list projects">
 <li><a href="https://github.com/nireo/merkat">merkat</a><span>Fast, exact k-mer counter for DNA in Rust. It stays within the memory you give it and spills the rest to disk, is faster than KMC and FastK in its benchmarks, and works from the command line, Rust, Python and R.</span></li>
 <li><a href="https://github.com/nireo/chibillm">chibillm</a><span>Zero-dependency C++ LLM inference engine with custom Metal kernels. It runs Qwen3.5, and I&#39;m working on getting Qwen3.8-27B to run efficiently.</span></li>
 <li><a href="https://github.com/nireo/kestrel">kestrel</a><span>Hybrid search engine in Rust that combines BM25 and vector search with reciprocal rank fusion. Embeds document chunks locally and can snapshot and restore collections.</span></li>
 <li><a href="https://github.com/nireo/haystack">haystack</a><span>Distributed file system in Go, inspired by Facebook&#39;s Haystack. A Raft-based directory cluster maps files to append-only volumes and coordinates replication across store servers.</span></li>
 </ul>
-<h3 id="cryptography">Cryptography</h3>
+<h2 id="cryptography">Cryptography</h2>
 <ul class="list projects">
 <li><a href="https://github.com/nireo/newspeak">newspeak</a><span>End-to-end encrypted chat in Rust implementing Signal&#39;s Post-Quantum Extended Diffie-Hellman and Double Ratchet, with a gRPC server and a terminal UI.</span></li>
 <li><a href="https://github.com/nireo/c25519">c25519</a><span>Side-channel-resistant Ed25519 and SHA-512 in C, tuned for practical performance and tested against a broad set of test vectors.</span></li>
 </ul>
-<h3 id="languages">Languages</h3>
+<h2 id="languages">Languages</h2>
 <ul class="list projects">
 <li><a href="https://github.com/nireo/ff">ff</a><span>Single-file C compiler that can compile itself to ARM64.</span></li>
 <li><a href="https://github.com/nireo/kukka">kukka</a><span>Small, fast parser combinator library in Rust that uses static dispatch instead of trait objects. JSON and CSV parsers take a few lines.</span></li>
