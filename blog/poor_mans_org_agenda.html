@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poor man&#39;s org agenda - nireo</title>
-<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
 </head>
 <body>
 <div class="page">
@@ -30,7 +31,7 @@
 <p>So I wrote a small program called <code>nt</code> just to address the things I want, in the way I want them to be. I have found this helpful while working on many projects, taking notes from meetings, and keeping track of todos and possible ideas.</p>
 <h3 id="quickly-from-the-terminal">Quickly from the terminal</h3>
 <p>I don&#39;t really want to open Vim just to create a quick todo or add some small note. That is something I could easily do by using the terminal, which I have open all the time. So I just designed something simple:</p>
-<pre><code>$ nt &#34;the solution to problem x was to do y&#34; -t work -t fix</code></pre>
+<pre><code>$ nt <span class="st">&#34;the solution to problem x was to do y&#34;</span> <span class="at">-t</span> work <span class="at">-t</span> fix</code></pre>
 <p>Then I can easily search notes using <code>ripgrep</code> or something similar to find, for example, &#34;oh, this is what I needed to fix x.&#34; Alternatively, I could search based on the tag.</p>
 <h3 id="agenda-and-to-dos">Agenda and to-dos</h3>
 <p>I want a simple view of the different todos I have, organized by the day that they&#39;re supposed to be done.</p>
@@ -41,9 +42,9 @@
 2025-12-07
   [4] complete the diibadaaba assignment #school (due 2025-12-07) @ notes/2025/11/26-11-2025.md:11</code></pre>
 <p>Also basic things like:</p>
-<pre><code>$ nt done 5 # complete a todo
-$ nt list # all todos
-$ nt agenda -t school # agenda for a specific tag</code></pre>
+<pre><code>$ nt done 5 <span class="co"># complete a todo</span>
+$ nt list <span class="co"># all todos</span>
+$ nt agenda <span class="at">-t</span> school <span class="co"># agenda for a specific tag</span></code></pre>
 <p>The documents are mainly Markdown, so the todos are also checkboxes which can be toggled when editing the file with an editor. The agenda can also filter out tasks internally.</p>
 <h3 id="daily-notes">Daily notes</h3>
 <p>Sometimes I would like to take meeting notes in an editor, since taking a large amount of notes using commands isn&#39;t feasible. There is an <code>nt open</code> command which takes an optional date argument and defaults to today. It reads <code>$EDITOR</code> from your shell environment and opens the file using that. That way I can easily type whatever longer notes I need into a Markdown file using the editor of my choice.</p>
