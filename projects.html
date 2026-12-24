@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects - nireo</title>
-<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
 </head>
@@ -18,11 +17,11 @@
 </nav>
 </header>
 <main class="projects-page">
-<h1 id="projects">Projects</h1>
+<h1 id="projects" class="visually-hidden">Projects</h1>
 <p>Things I&#39;ve built for fun, mostly to understand how they work.</p>
 <h2 id="systems-and-ml">Systems and ML</h2>
 <ul class="list projects">
-<li><a href="https://github.com/nireo/merkat">merkat</a><span>Fast, exact k-mer counter for DNA in Rust. It stays within the memory you give it and spills the rest to disk, is faster than KMC and FastK in its benchmarks, and works from the command line, Rust, Python and R.</span></li>
+<li><a href="https://github.com/nireo/merkat">merkat</a><span>Fast, exact k-mer toolkit for DNA in Rust, with Python, R, C and C++ bindings. It counts human genomes within a fixed memory limit, reads CRAM directly, and can count only the k-mers of the genes or panel you care about. Its databases can be larger than memory, and combine with expressions like <code>(a&nbsp;+&nbsp;b)&nbsp;-&nbsp;c</code>.</span></li>
 <li><a href="https://github.com/nireo/chibillm">chibillm</a><span>Zero-dependency C++ LLM inference engine with custom Metal kernels. It runs Qwen3.5, and I&#39;m working on getting Qwen3.8-27B to run efficiently.</span></li>
 <li><a href="https://github.com/nireo/kestrel">kestrel</a><span>Hybrid search engine in Rust that combines BM25 and vector search with reciprocal rank fusion. Embeds document chunks locally and can snapshot and restore collections.</span></li>
 <li><a href="https://github.com/nireo/haystack">haystack</a><span>Distributed file system in Go, inspired by Facebook&#39;s Haystack. A Raft-based directory cluster maps files to append-only volumes and coordinates replication across store servers.</span></li>
